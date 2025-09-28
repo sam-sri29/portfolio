@@ -857,7 +857,7 @@ const Portfolio = () => {
               Sameer Srivastava
             </h1>
             <p className="text-xl md:text-2xl text-slate-300 mb-8">
-              Full Stack Developer & Software Engineer
+              Full Stack Web & Android Developer
             </p>
             <div className="flex justify-center space-x-6 mb-12">
               <a href="mailto:sameersrivastava7646@gmail.com" 
