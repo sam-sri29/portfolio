@@ -8,7 +8,7 @@
 
 //   useEffect(() => {
 //     setIsVisible(true);
-    
+
 //     const handleScroll = () => {
 //       const sections = ['home', 'about', 'skills', 'education', 'contact'];
 //       const currentSection = sections.find(section => {
@@ -159,7 +159,7 @@
 //           }`}>
 //             Tech Stack
 //           </h2>
-          
+
 //           {Object.entries(skillCategories).map(([category, info], categoryIndex) => (
 //             <div key={category} className={`mb-8 transform transition-all duration-1000 ${
 //               visibleSections.has('skills') ? 'translate-x-0 opacity-100' : 'translate-x-20 opacity-0'
@@ -373,472 +373,259 @@
 
 // export default Portfolio;
 
+// 
+
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, ChevronDown, Network, BrainCircuit } from 'lucide-react';
+
+const sections = ['home', 'about', 'skills', 'experience', 'education', 'projects', 'contact'];
+
+const icon = (n) => `https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${n}/${n}-original.svg`;
+const light = 'from-slate-100 to-slate-200';
+
+const skills = [
+  { name: 'HTML', category: 'frontend', img: 'https://cdn-icons-png.flaticon.com/512/3128/3128323.png', color: 'from-orange-400 to-red-500' },
+  { name: 'CSS', category: 'frontend', img: 'https://ultimatecourses.com/assets/category/css-fcba6b473cb1125595dc28163be24eb673907258b5f6f6c82967a0587a9df20c.svg', color: 'from-blue-400 to-cyan-500' },
+  { name: 'JavaScript', category: 'frontend', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo-CMWAPR7oga60DiVf-jbT0npChSJyxp6VQ&s', color: 'from-yellow-400 to-yellow-500' },
+  { name: 'React', category: 'frontend', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcR5U16C8yXgBpl7-Bc7Itjx3_LRl425zINA&s', color: 'from-cyan-400 to-blue-500' },
+  { name: 'Java', category: 'backend', img: 'https://static.vecteezy.com/system/resources/previews/048/332/150/non_2x/java-programming-language-java-logo-free-png.png', color: 'from-amber-400 to-orange-500' },
+  { name: 'Spring Boot', category: 'backend', img: icon('spring'), color: light },
+  { name: 'Python', category: 'backend', img: icon('python'), color: light },
+  { name: 'Node.js', category: 'backend', img: 'https://s3.eu-west-1.amazonaws.com/images.tutorialedge.net/images/node.png', color: 'from-green-400 to-green-600' },
+  { name: 'Express', category: 'backend', img: 'https://ajeetchaulagain.com/static/7cb4af597964b0911fe71cb2f8148d64/87351/express-js.png', color: 'from-gray-400 to-gray-600' },
+  { name: 'REST APIs', category: 'backend', Icon: Network, color: 'from-violet-500 to-purple-600' },
+  { name: 'MongoDB', category: 'database', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2ZYtHv2OLXmthRPbkmENZRXuqBVDwlsrZ1A&s', color: 'from-green-400 to-emerald-500' },
+  { name: 'SQL', category: 'database', img: 'https://www.techmonitor.ai/wp-content/uploads/sites/29/2016/06/SQL.png', color: 'from-blue-400 to-blue-600' },
+  { name: 'PostgreSQL', category: 'database', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Postgresql_elephant.svg/1163px-Postgresql_elephant.svg.png', color: 'from-indigo-400 to-blue-600' },
+  { name: 'AI/ML', category: 'aiml', Icon: BrainCircuit, color: 'from-fuchsia-500 to-violet-600' },
+  { name: 'NumPy', category: 'aiml', img: icon('numpy'), color: light },
+  { name: 'Pandas', category: 'aiml', img: icon('pandas'), color: light },
+  { name: 'Matplotlib', category: 'aiml', img: icon('matplotlib'), color: light },
+  { name: 'Jenkins', category: 'devops', img: icon('jenkins'), color: light },
+  { name: 'Docker', category: 'devops', img: icon('docker'), color: light },
+  { name: 'Git', category: 'devops', img: icon('git'), color: light },
+  { name: 'Selenium', category: 'devops', img: icon('selenium'), color: light },
+  { name: 'Flutter', category: 'mobile', img: 'https://docs.flutter.dev/assets/images/flutter-logo-sharing.png', color: 'from-sky-400 to-blue-500' },
+  { name: 'Firebase', category: 'cloud', img: 'https://firebase.google.com/downloads/brand-guidelines/PNG/logo-logomark.png', color: 'from-orange-400 to-red-500' },
+];
+
+const categories = [
+  ['frontend', 'Frontend', 'from-emerald-400 to-teal-500'],
+  ['backend', 'Backend', 'from-violet-400 to-purple-500'],
+  ['database', 'Database', 'from-orange-400 to-red-500'],
+  ['aiml', 'AI/ML & Data', 'from-fuchsia-400 to-violet-500'],
+  ['devops', 'DevOps & Testing', 'from-sky-400 to-indigo-500'],
+  ['mobile', 'Mobile', 'from-pink-400 to-rose-500'],
+  ['cloud', 'Cloud', 'from-cyan-400 to-blue-500'],
+];
+
+const experience = [
+  'Performed functional, smoke, sanity, regression, and end-to-end testing.',
+  'Configured TOS based on terminal-specific operational requirements.',
+  'Executed sprint deployments to QA and UAT environments using Jenkins, WinSCP, and PuTTY.',
+  'Analyzed application logs and collaborated with the L3 team to troubleshoot issues.',
+  'Performed database validation using SQL.',
+];
+
+const education = [
+  { title: 'Bachelor of Computer Applications (BCA)', school: 'CIMAGE | 2022-2025' },
+  { title: 'Intermediate (12th)', school: "St Joseph's High School | CBSE | 2021-2022", grade: '77%' },
+  { title: 'Matriculation (10th)', school: "St Joseph's High School | CBSE | 2020-2021", grade: '73.6%' },
+];
+
+const projects = [
+  { name: 'Yapper', description: 'A real-time chatting web application with secure JWT authentication and Socket.io for live communication.', stack: ['MERN', 'Socket.io', 'JWT'], github: 'https://github.com/sam-sri29/Yapper', gradient: 'from-emerald-400 to-teal-500' },
+  { name: 'XyberKavach (UI)', description: 'Frontend for XyberKavach, a cybersecurity software that monitors and protects websites from attacks.', stack: ['React'], github: 'https://github.com/sam-sri29', gradient: 'from-indigo-400 to-purple-500' },
+  { name: 'RedConnect', description: 'A blood bank management system built using Flutter & Firebase, enabling donor-hospital connection and request handling.', stack: ['Flutter', 'Firebase'], github: 'https://github.com/sam-sri29', gradient: 'from-pink-400 to-rose-500' },
+];
+
+const contacts = [
+  { href: 'mailto:sameersrivastava7646@gmail.com', Icon: Mail, text: 'Email Me', color: 'from-emerald-500 to-teal-500' },
+  { href: 'https://github.com/sam-sri29', Icon: Github, text: 'GitHub', color: 'from-slate-700 to-slate-600' },
+  { href: 'https://www.linkedin.com/in/samsri29', Icon: Linkedin, text: 'LinkedIn', color: 'from-indigo-500 to-purple-500' },
+];
+
+const card = 'bg-slate-800/40 backdrop-blur-sm rounded-xl border border-slate-700/50 transition-all duration-700 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-500/10';
+const gradientText = 'bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent';
+const linkProps = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+
+const Section = ({ id, title, shown, shaded, width = 'max-w-4xl', children }) => (
+  <section id={id} className={`py-20 px-6 ${shaded ? 'bg-slate-900/50' : ''}`}>
+    <div className={`${width} mx-auto`}>
+      <h2 className={`text-4xl font-bold text-center mb-12 ${gradientText} transition-all duration-1000 ${shown}`}>
+        {title}
+      </h2>
+      {children}
+    </div>
+  </section>
+);
 
 const Portfolio = () => {
-  const [isVisible, setIsVisible] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [visibleSections, setVisibleSections] = useState(new Set());
+  const [visible, setVisible] = useState(new Set(['home']));
 
   useEffect(() => {
-    setIsVisible(true);
-    
     const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'education', 'projects', 'contact'];
-      const currentSection = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-      if (currentSection) setActiveSection(currentSection);
-
-      // Track visible sections for animation triggers
-      sections.forEach(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 0.8 && rect.bottom >= 0) {
-            setVisibleSections(prev => new Set([...prev, section]));
-          }
+      sections.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 100 && rect.bottom >= 100) setActiveSection(id);
+        if (rect.top <= window.innerHeight * 0.8 && rect.bottom >= 0) {
+          setVisible((prev) => (prev.has(id) ? prev : new Set([...prev, id])));
         }
       });
     };
-
     window.addEventListener('scroll', handleScroll);
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const skills = [
-    { name: 'Java', category: 'backend', img: 'https://static.vecteezy.com/system/resources/previews/048/332/150/non_2x/java-programming-language-java-logo-free-png.png', color: 'from-amber-400 to-orange-500' },
-    { name: 'HTML', category: 'frontend', img: 'https://cdn-icons-png.flaticon.com/512/3128/3128323.png', color: 'from-orange-400 to-red-500' },
-    { name: 'CSS', category: 'frontend', img: 'https://ultimatecourses.com/assets/category/css-fcba6b473cb1125595dc28163be24eb673907258b5f6f6c82967a0587a9df20c.svg', color: 'from-blue-400 to-cyan-500' },
-    { name: 'JavaScript', category: 'frontend', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQo-CMWAPR7oga60DiVf-jbT0npChSJyxp6VQ&s', color: 'from-yellow-400 to-yellow-500' },
-    { name: 'React', category: 'frontend', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcR5U16C8yXgBpl7-Bc7Itjx3_LRl425zINA&s', color: 'from-cyan-400 to-blue-500' },
-    { name: 'Node.js', category: 'backend', img: 'https://s3.eu-west-1.amazonaws.com/images.tutorialedge.net/images/node.png', color: 'from-green-400 to-green-600' },
-    { name: 'Express', category: 'backend', img: 'https://ajeetchaulagain.com/static/7cb4af597964b0911fe71cb2f8148d64/87351/express-js.png', color: 'from-gray-400 to-gray-600' },
-    { name: 'MongoDB', category: 'database', img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2ZYtHv2OLXmthRPbkmENZRXuqBVDwlsrZ1A&s', color: 'from-green-400 to-emerald-500' },
-    { name: 'SQL', category: 'database', img: 'https://www.techmonitor.ai/wp-content/uploads/sites/29/2016/06/SQL.png', color: 'from-blue-400 to-blue-600' },
-    { name: 'PostgreSQL', category: 'database', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Postgresql_elephant.svg/1163px-Postgresql_elephant.svg.png', color: 'from-indigo-400 to-blue-600' },
-    { name: 'Flutter', category: 'mobile', img: 'https://docs.flutter.dev/assets/images/flutter-logo-sharing.png', color: 'from-sky-400 to-blue-500' },
-    { name: 'Firebase', category: 'cloud', img: 'https://firebase.google.com/downloads/brand-guidelines/PNG/logo-logomark.png', color: 'from-orange-400 to-red-500' }
-  ];
-
-  const skillCategories = {
-    frontend: { name: 'Frontend', color: 'from-emerald-400 to-teal-500' },
-    backend: { name: 'Backend', color: 'from-violet-400 to-purple-500' },
-    database: { name: 'Database', color: 'from-orange-400 to-red-500' },
-    mobile: { name: 'Mobile', color: 'from-pink-400 to-rose-500' },
-    cloud: { name: 'Cloud', color: 'from-cyan-400 to-blue-500' }
-  };
-
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const show = (id) => (visible.has(id) ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0');
+  const float = (id, seconds) => (visible.has(id) ? `float ${seconds}s ease-in-out infinite` : 'none');
 
   return (
     <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden">
+      <style>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-8px); }
+        }
+      `}</style>
 
-      {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800/50">
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
-            <div className="text-xl font-bold bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
-              Sameer Srivastava
-            </div>
-            <div className="hidden md:flex space-x-8">
-              {/* 🆕 Added Projects in Navbar */}
-              {['Home', 'About', 'Skills', 'Education', 'Projects', 'Contact'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item.toLowerCase())}
-                  className={`px-3 py-2 rounded-lg transition-all duration-300 ${
-                    activeSection === item.toLowerCase()
-                      ? 'text-emerald-400 bg-emerald-400/10 shadow-lg shadow-emerald-400/20'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
+        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+          <div className={`text-xl font-bold ${gradientText}`}>Sameer Srivastava</div>
+          <div className="hidden lg:flex space-x-2">
+            {sections.map((id) => (
+              <button
+                key={id}
+                onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })}
+                className={`px-3 py-2 rounded-lg capitalize transition-all duration-300 ${activeSection === id ? 'text-emerald-400 bg-emerald-400/10' : 'text-slate-300 hover:text-white hover:bg-slate-800/50'
                   }`}
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
+              >
+                {id}
+              </button>
+            ))}
           </div>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-violet-900/30 via-slate-950 to-teal-900/30"></div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-purple-900/20 via-transparent to-transparent"></div>
-        <div className="relative z-10 text-center px-6">
-          <div className={`transform transition-all duration-1000 ${
-            isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}>
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-              Sameer Srivastava
-            </h1>
-            <p className="text-xl md:text-2xl text-slate-300 mb-8">
-              Full Stack Web & Android Developer
-            </p>
-            <div className="flex justify-center space-x-6 mb-12">
-              <a href="mailto:sameersrivastava7646@gmail.com" 
-                 className="p-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 rounded-full transition-all duration-300 transform hover:scale-110 hover:rotate-12 shadow-lg shadow-emerald-500/25">
-                <Mail size={24} />
+      <section id="home" className="min-h-screen flex items-center justify-center relative bg-gradient-to-br from-violet-900/30 via-slate-950 to-teal-900/30">
+        <div className="text-center px-6">
+          <h1 className={`text-5xl md:text-7xl font-bold mb-6 ${gradientText}`}>Sameer Srivastava</h1>
+          <p className="text-xl md:text-2xl text-slate-300 mb-2">QA Developer at Tata Consultancy Services</p>
+          <p className="text-lg text-slate-400 mb-8">Passionate about Full Stack Development</p>
+          <div className="flex justify-center space-x-6">
+            {contacts.map(({ href, Icon, text, color }) => (
+              <a key={text} href={href} {...linkProps(href)} aria-label={text}
+                className={`p-3 bg-gradient-to-r ${color} rounded-full transition-all duration-300 hover:scale-110 hover:rotate-12 shadow-lg`}>
+                <Icon size={24} />
               </a>
-              <a href="https://github.com/sam-sri29" target="_blank" rel="noopener noreferrer"
-                 className="p-3 bg-gradient-to-r from-slate-700 to-slate-600 hover:from-slate-600 hover:to-slate-500 rounded-full transition-all duration-300 transform hover:scale-110 hover:rotate-12 shadow-lg shadow-slate-500/25">
-                <Github size={24} />
-              </a>
-              <a href="https://www.linkedin.com/in/samsri29" target="_blank" rel="noopener noreferrer"
-                 className="p-3 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 rounded-full transition-all duration-300 transform hover:scale-110 hover:rotate-12 shadow-lg shadow-purple-500/25">
-                <Linkedin size={24} />
-              </a>
+            ))}
+          </div>
+        </div>
+        <ChevronDown size={32} className="absolute bottom-10 text-slate-400 animate-bounce" />
+      </section>
+
+      <Section id="about" title="About Me" shown={show('about')}>
+        <div className={`${card} p-8 ${show('about')}`}>
+          <p className="text-lg text-slate-300 leading-relaxed text-center">
+            I'm a QA Developer at Tata Consultancy Services with a keen interest in software development. I enjoy building full-stack web applications and turning ideas into useful, working products. My QA experience has taught me to look closely at details, think about how things can break, and write solutions that people can rely on.
+          </p>
+        </div>
+      </Section>
+
+      <Section id="skills" title="Tech Stack" shown={show('skills')} width="max-w-6xl" shaded>
+        {categories.map(([key, name, color]) => (
+          <div key={key} className={`mb-8 transition-all duration-1000 ${show('skills')}`}>
+            <h3 className={`text-2xl font-semibold mb-4 bg-gradient-to-r ${color} bg-clip-text text-transparent`}>{name}</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+              {skills.filter((s) => s.category === key).map((skill, i) => (
+                <div key={skill.name} className={`${card} p-4 flex flex-col items-center group`}
+                  style={{ animation: float('skills', 2 + i * 0.2) }}>
+                  <div className={`w-12 h-12 mb-3 p-2 rounded-lg bg-gradient-to-r ${skill.color} group-hover:scale-125 group-hover:rotate-12 transition-all duration-300`}>
+                    {skill.Icon ? (
+                      <skill.Icon className="w-full h-full text-white" />
+                    ) : (
+                      <img src={skill.img} alt={skill.name} className="w-full h-full object-contain" />
+                    )}
+                  </div>
+                  <span className="text-sm font-medium text-slate-300 group-hover:text-white">{skill.name}</span>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ChevronDown size={32} className="text-slate-400" />
-        </div>
-      </section>
+        ))}
+      </Section>
 
-      {/* About Section */}
-      <section id="about" className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className={`text-4xl font-bold text-center mb-12 bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent transform transition-all duration-1000 ${
-            visibleSections.has('about') ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}>
-            About Me
-          </h2>
-          <div className={`bg-slate-800/40 backdrop-blur-sm rounded-xl p-8 border border-slate-700/50 transform transition-all duration-1000 hover:scale-105 hover:shadow-2xl hover:shadow-emerald-500/10 hover:border-emerald-500/30 hover:bg-slate-800/60 ${
-            visibleSections.has('about') ? 'translate-y-0 opacity-100 rotate-0' : 'translate-y-20 opacity-0 rotate-3'
-          }`} 
-          style={{ transitionDelay: '200ms' }}>
-            <p className="text-lg text-slate-300 leading-relaxed text-center">
-              I'm a passionate full-stack developer with expertise in modern web technologies and mobile development. 
-              With a strong foundation in both frontend and backend technologies, I love creating efficient, 
-              scalable solutions that solve real-world problems. My journey in software development has equipped me 
-              with a diverse skill set spanning from traditional programming languages to cutting-edge frameworks.
-            </p>
+      <Section id="experience" title="Work Experience" shown={show('experience')}>
+        <div className={`${card} p-6 md:p-8 ${show('experience')}`}>
+          <div className="flex flex-col md:flex-row md:justify-between mb-6">
+            <div>
+              <h3 className="text-xl font-semibold text-emerald-400">QA Developer</h3>
+              <p className="text-slate-300">Tata Consultancy Services (TCS)</p>
+            </div>
+            <p className="text-slate-400 text-sm">22 January 2026 – Present</p>
           </div>
+          <ul className="list-disc pl-5 space-y-3 text-slate-300">
+            {experience.map((point) => <li key={point}>{point}</li>)}
+          </ul>
         </div>
-      </section>
+      </Section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-20 px-6 bg-slate-900/50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className={`text-4xl font-bold text-center mb-12 bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent transform transition-all duration-1000 ${
-            visibleSections.has('skills') ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}>
-            Tech Stack
-          </h2>
-          
-          {Object.entries(skillCategories).map(([category, info], categoryIndex) => (
-            <div key={category} className={`mb-8 transform transition-all duration-1000 ${
-              visibleSections.has('skills') ? 'translate-x-0 opacity-100' : 'translate-x-20 opacity-0'
-            }`} style={{ transitionDelay: `${categoryIndex * 200}ms` }}>
-              <h3 className={`text-2xl font-semibold mb-4 bg-gradient-to-r ${info.color} bg-clip-text text-transparent`}>
-                {info.name}
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                {skills
-                  .filter(skill => skill.category === category)
-                  .map((skill, index) => (
-                    <div
-                      key={skill.name}
-                      className={`bg-slate-800/40 backdrop-blur-sm rounded-lg p-4 border border-slate-700/50 hover:border-slate-600/70 transition-all duration-500 transform hover:scale-110 hover:-translate-y-2 hover:rotate-1 group cursor-pointer hover:shadow-2xl hover:shadow-emerald-500/5 ${
-                        visibleSections.has('skills') 
-                          ? 'translate-y-0 opacity-100 scale-100' 
-                          : 'translate-y-10 opacity-0 scale-75'
-                      }`}
-                      style={{ 
-                        transitionDelay: `${(categoryIndex * 200) + (index * 100)}ms`,
-                        animation: visibleSections.has('skills') ? `float ${2 + (index * 0.2)}s ease-in-out infinite` : 'none'
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.background = 'linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(20, 184, 166, 0.1))';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.background = '';
-                      }}
-                    >
-                      <div className="flex flex-col items-center">
-                        <div className={`w-12 h-12 mb-3 flex items-center justify-center rounded-lg bg-gradient-to-r ${skill.color} p-2 group-hover:scale-125 group-hover:rotate-12 transition-all duration-300 shadow-lg`}>
-                          <img 
-                            src={skill.img} 
-                            alt={skill.name} 
-                            className="w-full h-full object-contain"
-                          />
-                        </div>
-                        <span className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors duration-300">
-                          {skill.name}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-              </div>
+      <Section id="education" title="Education" shown={show('education')} shaded>
+        <div className="space-y-6">
+          {education.map((edu, i) => (
+            <div key={edu.title} className={`${card} p-6 ${show('education')}`}
+              style={{ animation: float('education', 3 + i * 0.5) }}>
+              <h3 className="text-xl font-semibold text-emerald-400 mb-2">{edu.title}</h3>
+              <p className="text-slate-300">{edu.school}</p>
+              {edu.grade && <p className="text-teal-400 font-medium mt-2">{edu.grade}</p>}
             </div>
           ))}
         </div>
-        <style jsx>{`
-          @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(1deg); }
-          }
-        `}</style>
-      </section>
+      </Section>
 
-      {/* Education Section */}
-      <section id="education" className="py-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <h2 className={`text-4xl font-bold text-center mb-12 bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent transform transition-all duration-1000 ${
-            visibleSections.has('education') ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}>
-            Education
-          </h2>
-          <div className="space-y-6">
-            {[
-              {
-                title: "Bachelor of Computer Applications (BCA)",
-                school: "CIMAGE | 2022-2025",
-                period: "Completed",
-                grade: null
-              },
-              {
-                title: "Intermediate (12th)",
-                school: "St Joseph's High School | CBSE | 2021-2022",
-                period: "Completed",
-                grade: "77%"
-              },
-              {
-                title: "Matriculation (10th)",
-                school: "St Joseph's High School | CBSE | 2020-2021",
-                period: "Completed",
-                grade: "73.6%"
-              }
-            ].map((edu, index) => (
-              <div 
-                key={index}
-                className={`bg-slate-800/40 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 transform transition-all duration-1000 hover:scale-105 hover:shadow-2xl hover:shadow-violet-500/10 hover:border-emerald-500/30 hover:bg-slate-800/60 cursor-pointer group ${
-                  visibleSections.has('education') 
-                    ? 'translate-x-0 opacity-100 rotate-0' 
-                    : index % 2 === 0 
-                      ? 'translate-x-20 opacity-0 rotate-2' 
-                      : '-translate-x-20 opacity-0 -rotate-2'
-                }`}
-                style={{ 
-                  transitionDelay: `${index * 200}ms`,
-                  animation: visibleSections.has('education') ? `cardFloat ${3 + (index * 0.5)}s ease-in-out infinite` : 'none'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'scale(1.05) rotateY(5deg)';
-                  e.currentTarget.style.boxShadow = '0 25px 50px -12px rgba(16, 185, 129, 0.15)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = '';
-                  e.currentTarget.style.boxShadow = '';
-                }}
-              >
-                <div className="flex flex-col md:flex-row md:justify-between md:items-start">
-                  <div className="relative">
-                    <div className="absolute -left-2 top-0 w-1 h-full bg-gradient-to-b from-emerald-400 to-teal-400 rounded-full transform scale-0 group-hover:scale-100 transition-transform duration-500"></div>
-                    <h3 className="text-xl font-semibold text-emerald-400 mb-2 group-hover:text-emerald-300 transition-colors duration-300">
-                      {edu.title}
-                    </h3>
-                    <p className="text-slate-300 mb-2 group-hover:text-white transition-colors duration-300">
-                      {edu.school}
-                    </p>
-                    {edu.grade && (
-                      <p className="text-teal-400 font-medium group-hover:text-teal-300 transition-colors duration-300">
-                        {edu.grade}
-                      </p>
-                    )}
-                  </div>
-                  <div className="text-slate-400 text-sm group-hover:text-slate-300 transition-colors duration-300">
-                    {edu.period}
-                  </div>
-                </div>
+      <Section id="projects" title="Projects" shown={show('projects')} width="max-w-6xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((p, i) => (
+            <a key={p.name} href={p.github} {...linkProps(p.github)} className={`${card} p-6 group ${show('projects')}`}
+              style={{ animation: float('projects', 3 + i * 0.5) }}>
+              <h3 className={`text-2xl font-semibold mb-2 bg-gradient-to-r ${p.gradient} bg-clip-text text-transparent`}>{p.name}</h3>
+              <p className="text-slate-300 text-sm leading-relaxed mb-4 group-hover:text-white">{p.description}</p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {p.stack.map((t) => <span key={t} className="text-xs bg-slate-700/60 px-3 py-1 rounded-full text-slate-300">{t}</span>)}
               </div>
-            ))}
-          </div>
+              <span className="inline-flex items-center space-x-2 text-emerald-400">
+                <Github size={18} />
+                <span>View on GitHub</span>
+              </span>
+            </a>
+          ))}
         </div>
-        <style jsx>{`
-          @keyframes cardFloat {
-            0%, 100% { transform: translateY(0px) rotateX(0deg); }
-            50% { transform: translateY(-8px) rotateX(2deg); }
-          }
-        `}</style>
-      </section>
+      </Section>
 
-      {/* 🆕 Projects Section */}
-      <section id="projects" className="py-20 px-6 bg-slate-900/50">
-        <div className="max-w-6xl mx-auto">
-          <h2
-            className={`text-4xl font-bold text-center mb-12 bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent transform transition-all duration-1000 ${
-              visibleSections.has('projects')
-                ? 'translate-y-0 opacity-100'
-                : 'translate-y-10 opacity-0'
-            }`}
-          >
-            Projects
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                name: 'Yapper',
-                description:
-                  'A real-time chatting web application with secure JWT authentication and Socket.io for live communication.',
-                stack: ['MERN', 'Socket.io', 'JWT'],
-                github: 'https://github.com/sam-sri29/Yapper',
-                gradient: 'from-emerald-400 to-teal-500',
-              },
-              {
-                name: 'XyberKavach (UI)',
-                description:
-                  'Frontend for XyberKavach, a cybersecurity software that monitors and protects websites from attacks.',
-                stack: ['React'],
-                github: 'https://github.com/sam-sri29',
-                gradient: 'from-indigo-400 to-purple-500',
-              },
-              {
-                name: 'RedConnect',
-                description:
-                  'A blood bank management system built using Flutter & Firebase, enabling donor-hospital connection and request handling.',
-                stack: ['Flutter', 'Firebase'],
-                github: 'https://github.com/sam-sri29',
-                gradient: 'from-pink-400 to-rose-500',
-              },
-            ].map((project, index) => (
-              <a
-                key={project.name}
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`bg-slate-800/40 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 transform transition-all duration-1000 hover:scale-105 hover:shadow-2xl hover:shadow-emerald-500/10 hover:border-emerald-500/30 hover:bg-slate-800/60 group cursor-pointer ${
-                  visibleSections.has('projects')
-                    ? 'translate-y-0 opacity-100'
-                    : 'translate-y-10 opacity-0'
-                }`}
-                style={{
-                  transitionDelay: `${index * 200}ms`,
-                  animation: visibleSections.has('projects')
-                    ? `cardFloat ${3 + index * 0.5}s ease-in-out infinite`
-                    : 'none',
-                }}
-              >
-                <div className="mb-4">
-                  <h3
-                    className={`text-2xl font-semibold bg-gradient-to-r ${project.gradient} bg-clip-text text-transparent mb-2`}
-                  >
-                    {project.name}
-                  </h3>
-                  <p className="text-slate-300 text-sm leading-relaxed group-hover:text-white transition-colors duration-300">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-xs bg-slate-700/60 px-3 py-1 rounded-full text-slate-300 group-hover:bg-slate-600/80 transition-all duration-300"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="inline-flex items-center space-x-2 text-emerald-400 group-hover:text-emerald-300 transition-colors duration-300">
-                  <Github size={18} className="group-hover:rotate-12 group-hover:scale-125 transition-all duration-300" />
-                  <span>View on GitHub</span>
-                </div>
+      <Section id="contact" title="Get In Touch" shown={show('contact')} shaded>
+        <div className={`${card} p-8 text-center ${show('contact')}`}>
+          <p className="text-lg text-slate-300 mb-8">
+            I'm always interested in new opportunities and collaborations.
+            Feel free to reach out if you'd like to work together!
+          </p>
+          <div className="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+            {contacts.map(({ href, Icon, text, color }) => (
+              <a key={text} href={href} {...linkProps(href)}
+                className={`flex items-center space-x-3 bg-gradient-to-r ${color} px-6 py-3 rounded-lg transition-all duration-300 hover:scale-110 shadow-lg`}>
+                <Icon size={20} />
+                <span>{text}</span>
               </a>
             ))}
           </div>
         </div>
+      </Section>
 
-        <style jsx>{`
-          @keyframes cardFloat {
-            0%, 100% { transform: translateY(0px) rotateX(0deg); }
-            50% { transform: translateY(-8px) rotateX(2deg); }
-          }
-        `}</style>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-20 px-6 bg-slate-900/50">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className={`text-4xl font-bold mb-12 bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent transform transition-all duration-1000 ${
-            visibleSections.has('contact') ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}>
-            Get In Touch
-          </h2>
-          <div className={`bg-slate-800/40 backdrop-blur-sm rounded-xl p-8 border border-slate-700/50 transform transition-all duration-1000 hover:shadow-2xl hover:shadow-emerald-500/10 ${
-            visibleSections.has('contact') ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-20 opacity-0 scale-95'
-          }`} style={{ transitionDelay: '200ms' }}>
-            <p className="text-lg text-slate-300 mb-8">
-              I'm always interested in new opportunities and collaborations. 
-              Feel free to reach out if you'd like to work together!
-            </p>
-            <div className="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
-              {[
-                {
-                  href: "mailto:sameersrivastava7646@gmail.com",
-                  icon: Mail,
-                  text: "Email Me",
-                  className: "bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600"
-                },
-                {
-                  href: "https://github.com/sam-sri29",
-                  icon: Github,
-                  text: "GitHub",
-                  className: "bg-gradient-to-r from-slate-700 to-slate-600 hover:from-slate-600 hover:to-slate-500"
-                },
-                {
-                  href: "https://www.linkedin.com/in/samsri29",
-                  icon: Linkedin,
-                  text: "LinkedIn",
-                  className: "bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600"
-                }
-              ].map((contact, index) => {
-                const IconComponent = contact.icon;
-                return (
-                  <a 
-                    key={index}
-                    href={contact.href}
-                    target={contact.href.startsWith('http') ? '_blank' : undefined}
-                    rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className={`flex items-center space-x-3 ${contact.className} px-6 py-3 rounded-lg transition-all duration-500 transform hover:scale-110 hover:-translate-y-1 hover:rotate-1 group shadow-lg hover:shadow-2xl ${
-                      visibleSections.has('contact') 
-                        ? 'translate-x-0 opacity-100' 
-                        : 'translate-x-10 opacity-0'
-                    }`}
-                    style={{ 
-                      transitionDelay: `${400 + (index * 150)}ms`
-                    }}
-                  >
-                    <IconComponent size={20} className="group-hover:rotate-12 group-hover:scale-125 transition-all duration-300" />
-                    <span className="group-hover:text-white transition-colors duration-300">{contact.text}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-8 px-6 border-t border-slate-800/50">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-slate-400">
-            © 2025 Sameer Srivastava. Built with React and passion.
-          </p>
-        </div>
+      <footer className="py-8 px-6 border-t border-slate-800/50 text-center">
+        <p className="text-slate-400">© 2026 Sameer Srivastava. Built with React and passion.</p>
       </footer>
     </div>
   );
